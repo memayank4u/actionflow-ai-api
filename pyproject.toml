@@ -1,0 +1,11 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/seed_demo.py" = ["E402"]
+"tests/conftest.py" = ["E402"]
