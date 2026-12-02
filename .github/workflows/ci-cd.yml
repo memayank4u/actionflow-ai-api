@@ -85,10 +85,15 @@ jobs:
   deploy-backend:
     name: Trigger Backend Deploy Hook
     needs: lint-and-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.BACKEND_DEPLOY_HOOK_URL != ''
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render / Koyeb deploy hook
         env:
           DEPLOY_URL: ${{ secrets.BACKEND_DEPLOY_HOOK_URL }}
-        run: curl -fsS -X POST "$DEPLOY_URL"
+        run: |
+          if [ -n "$DEPLOY_URL" ]; then
+            curl -fsS -X POST "$DEPLOY_URL"
+          else
+            echo "Skipping deploy hook: BACKEND_DEPLOY_HOOK_URL secret is not set."
+          fi
